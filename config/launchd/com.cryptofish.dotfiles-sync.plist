@@ -8,7 +8,7 @@
 	<array>
 		<string>/bin/sh</string>
 		<string>-c</string>
-		<string>exec "$HOME/dotfiles/scripts/sync.sh"</string>
+		<string>exec "$HOME/dotfiles/scripts/sync.sh" --scheduled</string>
 	</array>
 	<key>EnvironmentVariables</key>
 	<dict>
@@ -19,6 +19,8 @@
 	<true/>
 	<key>StartCalendarInterval</key>
 	<dict>
+		<key>Weekday</key>
+		<integer>0</integer>
 		<key>Hour</key>
 		<integer>18</integer>
 		<key>Minute</key>

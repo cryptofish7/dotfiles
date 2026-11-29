@@ -37,7 +37,7 @@ done
 
 # omp: config.yml is a symlink (omp saves through it to the target).
 # mcp.json is copied: omp rewrites it with temp file + rename, which would replace a symlink.
-# scripts/sync.sh copies it back into the repo on each run (daily at 18:00, or run it by hand).
+# scripts/sync.sh copies it back into the repo on each run: every two weeks (checked Sundays 18:00 and at login), or by hand.
 mkdir -p "$HOME/.omp/agent"
 ln -sf "$DOTFILES/config/omp/config.yml" "$HOME/.omp/agent/config.yml"
 if ! cmp -s "$DOTFILES/config/omp/mcp.json" "$HOME/.omp/agent/mcp.json"; then
@@ -50,7 +50,7 @@ mkdir -p "$HOME/.agents"
 [ -d "$HOME/.agents/skills" ] && [ ! -L "$HOME/.agents/skills" ] && rm -rf "$HOME/.agents/skills"
 ln -sfn "$DOTFILES/config/agents/skills" "$HOME/.agents/skills"
 
-# Daily dotfiles sync (scripts/sync.sh at 18:00 and at login). bootout first so re-running reloads it.
+# Dotfiles sync every two weeks (checked Sundays 18:00 and at login; scripts/sync.sh --scheduled). bootout first so re-running reloads it.
 mkdir -p "$HOME/Library/LaunchAgents"
 rm -f "$HOME/Library/LaunchAgents/com.cryptofish.dotfiles-sync.plist"
 cp "$DOTFILES/config/launchd/com.cryptofish.dotfiles-sync.plist" "$HOME/Library/LaunchAgents/com.cryptofish.dotfiles-sync.plist"

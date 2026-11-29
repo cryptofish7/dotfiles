@@ -19,7 +19,7 @@ Personal macOS dev environment: Ghostty + Zsh + Neovim, with Claude Code, Codex,
 | `config/omp/mcp.json` | omp user MCP servers (project servers come from each repo's `.mcp.json`) |
 | `config/agents/skills/` | Personal skills shared by Claude Code, Codex and omp |
 | `setup.sh` | Links (and for `mcp.json`, copies) everything into place |
-| `scripts/sync.sh`, `config/launchd/` | Dotfiles sync daily at 18:00 and at login: copies `~/.omp/agent/mcp.json` back, aborts on likely secrets, commits, pulls with rebase, pushes (never forces); run `scripts/sync.sh` any time; logs at `~/Library/Logs/dotfiles-sync.log` |
+| `scripts/sync.sh`, `config/launchd/` | Dotfiles sync every two weeks (checked Sundays 18:00 and at login; `--scheduled` skips until 13 days after the last success in `~/.local/state/dotfiles-sync/last-success`): copies `~/.omp/agent/mcp.json` back, aborts on likely secrets, commits, pulls with rebase, pushes (never forces); run `scripts/sync.sh` any time (a manual run ignores the stamp); logs at `~/Library/Logs/dotfiles-sync.log` |
 
 There are no personal agents: agents come from each project repo.
 

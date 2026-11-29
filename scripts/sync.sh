@@ -1,12 +1,22 @@
 #!/bin/bash
 # Commit and push local dotfiles changes. Safe to run unattended (LaunchAgent) or by hand.
 # One line per run goes to ~/Library/Logs/dotfiles-sync.log.
+# --scheduled (the LaunchAgent): skip unless the last successful sync was 13 or more days ago,
+# which makes the weekly launchd trigger a two-week cadence. A manual run always syncs.
 
 set -uo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG="$HOME/Library/Logs/dotfiles-sync.log"
 OMP_MCP="$HOME/.omp/agent/mcp.json"
+STAMP="$HOME/.local/state/dotfiles-sync/last-success"
+
+scheduled=false
+case "${1:-}" in
+  --scheduled) scheduled=true ;;
+  "") ;;
+  *) echo "usage: sync.sh [--scheduled]" >&2; exit 2 ;;
+esac
 
 mkdir -p "$(dirname "$LOG")"
 
@@ -19,6 +29,27 @@ fail() {
   log "FAIL $*"
   exit 1
 }
+
+# Log success and record today's date in the stamp the --scheduled check reads.
+succeed() {
+  log "OK $*"
+  if ! { mkdir -p "$(dirname "$STAMP")" && date +%Y-%m-%d >"$STAMP"; }; then
+    log "WARN cannot write $STAMP"
+  fi
+}
+
+# Scheduled runs skip when the last success is under 13 days old. The day count is rounded so a
+# DST shift cannot change it; an unreadable or future stamp does not block a sync.
+if $scheduled && [ -r "$STAMP" ] && read -r last <"$STAMP"; then
+  if last_s="$(date -j -f '%Y-%m-%d %H:%M:%S' "$last 12:00:00" +%s 2>/dev/null)"; then
+    now_s="$(date -j -f '%Y-%m-%d %H:%M:%S' "$(date +%Y-%m-%d) 12:00:00" +%s)"
+    age=$(((now_s - last_s + 43200) / 86400))
+    if [ "$now_s" -ge "$last_s" ] && [ "$age" -lt 13 ]; then
+      log "SKIP last sync $last"
+      exit 0
+    fi
+  fi
+fi
 
 # Run a git command quietly; on failure log its first output line and exit.
 run() {
@@ -46,9 +77,9 @@ if [ -z "$status" ]; then
   if [ -n "$(git rev-list '@{u}..HEAD' 2>/dev/null)" ]; then
     run git pull --rebase --autostash -q
     run git push -q
-    log "OK pushed earlier commits"
+    succeed "pushed earlier commits"
   else
-    log "OK no changes"
+    succeed "no changes"
   fi
   exit 0
 fi
@@ -89,4 +120,4 @@ if ! out="$(git pull --rebase --autostash -q 2>&1)"; then
 fi
 run git push -q
 
-log "OK $count path(s): $summary"
+succeed "$count path(s): $summary"

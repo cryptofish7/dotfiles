@@ -43,11 +43,11 @@ npm install -g @openai/codex                     # Codex
 | `config/codex/` | Codex config |
 | `config/omp/` | omp settings and MCP servers |
 | `config/agents/skills/` | Personal skills shared by Claude Code, Codex and omp |
-| `scripts/sync.sh` | Dotfiles sync daily at 18:00 and at login (LaunchAgent in `config/launchd/`); run `scripts/sync.sh` any time; logs at `~/Library/Logs/dotfiles-sync.log` |
+| `scripts/sync.sh` | Dotfiles sync every two weeks (checked Sundays 18:00 and at login; LaunchAgent in `config/launchd/` runs `sync.sh --scheduled`, which skips until 13 days after the last success recorded in `~/.local/state/dotfiles-sync/last-success`); run `scripts/sync.sh` any time to sync now; logs at `~/Library/Logs/dotfiles-sync.log` |
 
 ## Syncing omp MCP servers
 
-`setup.sh` links `config/omp/config.yml` but copies `config/omp/mcp.json`, because omp replaces `mcp.json` atomically on every write, which would break a symlink. `scripts/sync.sh` copies `~/.omp/agent/mcp.json` back into the repo on every run, so after changing servers in omp (`/mcp add`, `enable`, `disable`, `reauth`) the daily sync picks it up; to sync now, run `scripts/sync.sh`.
+`setup.sh` links `config/omp/config.yml` but copies `config/omp/mcp.json`, because omp replaces `mcp.json` atomically on every write, which would break a symlink. `scripts/sync.sh` copies `~/.omp/agent/mcp.json` back into the repo on every run, so after changing servers in omp (`/mcp add`, `enable`, `disable`, `reauth`) the next scheduled sync picks it up; to sync now, run `scripts/sync.sh`.
 
 Running `setup.sh` again backs up a differing `~/.omp/agent/mcp.json` to `mcp.json.bak-<timestamp>` before copying the repo version over it.
 
