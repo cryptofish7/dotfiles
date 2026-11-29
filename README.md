@@ -20,11 +20,12 @@ brew install --cask ghostty font-jetbrains-mono-nerd-font t3-code
 brew install can1357/tap/omp
 ```
 
-Node 22 via nvm, then the agent CLIs:
+Node 22 via nvm, then the agent CLIs. Run `./setup.sh` first: it links `~/.zshrc`, which loads nvm (on a fresh Mac the nvm installer otherwise reports "profile not found").
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-nvm install 22
+source ~/.zshrc
+nvm install 22.23.4 && corepack enable
 curl -fsSL https://claude.ai/install.sh | bash   # Claude Code
 npm install -g @openai/codex                     # Codex
 ```
