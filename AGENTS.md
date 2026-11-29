@@ -19,6 +19,7 @@ Personal macOS dev environment: Ghostty + Zsh + Neovim, with Claude Code, Codex,
 | `config/omp/mcp.json` | omp user MCP servers (project servers come from each repo's `.mcp.json`) |
 | `config/agents/skills/` | Personal skills shared by Claude Code, Codex and omp |
 | `setup.sh` | Links (and for `mcp.json`, copies) everything into place |
+| `scripts/sync.sh`, `config/launchd/` | Dotfiles sync daily at 18:00 and at login: copies `~/.omp/agent/mcp.json` back, aborts on likely secrets, commits, pulls with rebase, pushes (never forces); run `scripts/sync.sh` any time; logs at `~/Library/Logs/dotfiles-sync.log` |
 
 There are no personal agents: agents come from each project repo.
 
@@ -33,7 +34,9 @@ There are no personal agents: agents come from each project repo.
 - `config/omp/config.yml` -> `~/.omp/agent/config.yml`
 - `config/agents/skills/` -> `~/.claude/skills/`, `~/.codex/skills/` and `~/.agents/skills/`
 
-`config/omp/mcp.json` is copied to `~/.omp/agent/mcp.json`, not linked: omp rewrites that file with a temp file plus rename, which would replace a symlink. After changing omp MCP servers (`/mcp add`, `enable`, `disable`, `reauth`), copy `~/.omp/agent/mcp.json` back into the repo.
+`config/omp/mcp.json` is copied to `~/.omp/agent/mcp.json`, not linked: omp rewrites that file with a temp file plus rename, which would replace a symlink. `scripts/sync.sh` copies `~/.omp/agent/mcp.json` back into the repo on each run.
+
+`setup.sh` also links `config/launchd/com.cryptofish.dotfiles-sync.plist` into `~/Library/LaunchAgents/` and reloads it (`launchctl bootout`, then `bootstrap gui/$UID`).
 
 `setup.sh` also removes leftover `~/.claude/agents` and `~/.codex/agents` symlinks that point into this repo.
 
