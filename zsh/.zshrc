@@ -8,7 +8,6 @@ alias python='python3'
 alias pip='pip3'
 alias vim='nvim'
 alias cc='claude --dangerously-skip-permissions --chrome'
-alias cct='claude --dangerously-skip-permissions --chrome --channels plugin:telegram@claude-plugins-official'
 alias cx='codex --dangerously-bypass-approvals-and-sandbox'
 
 # ------------------------------

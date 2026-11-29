@@ -24,21 +24,6 @@ trust_level = "trusted"
 [projects."/Users/cryptofish/workspace/forecaster"]
 trust_level = "trusted"
 
-[projects."/Users/cryptofish/Documents/Codex/2026-08-20/i-w"]
-trust_level = "trusted"
-
-[projects."/Users/cryptofish/Documents/Codex/2026-08-20/realtime-voice-chat"]
-trust_level = "trusted"
-
-[projects."/Users/cryptofish/Documents/Codex/2026-08-20/realtime-voice-chat-2"]
-trust_level = "trusted"
-
-[projects."/Users/cryptofish/Documents/Codex/2026-08-20/how-do-i-activate-chatgpt-voice"]
-trust_level = "trusted"
-
-[projects."/Users/cryptofish/Documents/Codex/2026-08-20/realtime-voice-chat-3"]
-trust_level = "trusted"
-
 [notice.model_migrations]
 "gpt-5.3-codex" = "gpt-5.4"
 "gpt-5.4" = "gpt-5.5"
@@ -102,10 +87,10 @@ enabled = true
 enabled = true
 
 [plugins."telegram@claude-plugins-official"]
-enabled = true
+enabled = false
 
 [plugins."vercel@claude-plugins-official"]
-enabled = true
+enabled = false
 
 [features]
 js_repl = false
@@ -138,6 +123,7 @@ enabled = false
 
 [mcp_servers.paper]
 url = "http://127.0.0.1:29979/mcp"
+enabled = false
 
 [mcp_servers.stitch]
 url = "https://stitch.googleapis.com/mcp"
@@ -160,13 +146,13 @@ approval_mode = "approve"
 [hooks.state]
 
 [hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_start:0:0"]
-trusted_hash = "sha256:3854f8501763b92012b4def8de676279493adfbaec8cc1d00ce72b8e80341b1c"
+trusted_hash = "sha256:0256f388e28198ca1dcc4fa89a5564ee9f9f70c5b8c719d106ae2900fe2f2bc7"
 
 [hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_start:0:1"]
-trusted_hash = "sha256:34d8e6e4abd36e2448fe0032fd7a20e075b3c985eea7290379689add51264a03"
+trusted_hash = "sha256:753a4bbaaf927f658539c4c187ba2315bce3372ac507a60db62394125e45a3f1"
 
 [hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_start:0:2"]
-trusted_hash = "sha256:2ebad29288ff7fb558b111a94eea88404fdd80f7739be1bea8098ddea09b31d0"
+trusted_hash = "sha256:bc1bb58c3a7b7e48b54f872fb8cb3aabb8ec320852c443ecc6427a51ce106ae9"
 enabled = true
 
 [hooks.state."/Users/cryptofish/.codex/hooks.json:user_prompt_submit:0:0"]
@@ -176,4 +162,13 @@ trusted_hash = "sha256:133e44c6691fc0a03ad91159db0628d01ad3d90d32cd3e4cfb587c63c
 trusted_hash = "sha256:03f9dc677a115117ed953c287a6240f09fdc8347e2d8b80f169f3cde112c2ee1"
 
 [hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_end:0:0"]
-trusted_hash = "sha256:5612c7e3703ff80a8463df9f42b5c4c21a21578c072ea585f90ebcfca2547929"
+trusted_hash = "sha256:43bef028d4c86d122e80e19b44fef9d602993908986e677828c7a468e52b1251"
+
+[hooks.state."/Users/cryptofish/workspace/forecaster/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:077d9cbc83ebd0ec9bfa0e567b6f044c11ba4d1ac71816b741010be2719a531f"
+
+[hooks.state."vercel@claude-plugins-official:hooks/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:8e8342b887788e4149d3d19edddfea5bde6b45162d036fa611b32538d1dad97b"
+
+[hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_start:0:3"]
+trusted_hash = "sha256:1d01b89f7ea28e733ad7a30634350f167b3e358b6f3479d09a415f51580f77b8"

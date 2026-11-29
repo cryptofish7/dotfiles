@@ -1,0 +1,49 @@
+symbolPreset: unicode
+theme:
+  dark: titanium
+  light: light
+setupVersion: 3
+dev:
+  autoqaConsent: granted
+browser:
+  headless: false
+modelRoles:
+  advisor: openai-codex/gpt-6.2-astra:high
+  smol: anthropic/claude-haiku-4-5
+  task: anthropic/claude-opus-5-5:medium
+  plan: anthropic/claude-fable-5-2:high
+  default: anthropic/claude-opus-5-5:medium
+  tiny: anthropic/claude-sonnet-5-5:auto
+  memory: anthropic/claude-sonnet-5-5
+  commit: anthropic/claude-haiku-5-5:auto
+  slow: openai-codex/gpt-6.2-astra:high
+retry:
+  fallbackChains:
+    task:
+      - openai-codex/gpt-6.2-sol
+      - xai-oauth/grok-4.7
+    plan:
+      - openai-codex/gpt-6-astra:high
+      - xai-oauth/grok-4.7:high
+    advisor:
+      - anthropic/claude-fable-5-2
+    default:
+      - openai-codex/gpt-6.2-sol
+      - xai-oauth/grok-4.7
+    slow:
+      - anthropic/claude-fable-5-2
+defaultThinkingLevel: auto
+codexResets:
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
+composer:
+  shape: box
+cycleOrder:
+  - smol
+  - default
+  - slow
+  - commit
+display:
+  hideToolActivity: true
+update:
+  auto: true
