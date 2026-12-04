@@ -12,7 +12,6 @@ modelRoles:
   smol: anthropic/claude-haiku-4-5
   task: anthropic/claude-opus-5-5:medium
   plan: anthropic/claude-fable-5-2:high
-  default: anthropic/claude-opus-5-5:medium
   tiny: anthropic/claude-sonnet-5-5:auto
   memory: anthropic/claude-sonnet-5-5
   commit: anthropic/claude-haiku-5-5:auto

@@ -3,3 +3,4 @@ config/karabiner/automatic_backups/
 # Tool-managed skill folders written into the shared skills source (Codex system skills, Claude account-synced skills)
 config/agents/skills/.system/
 config/agents/skills/synced/
+config/omp/config.yml.lock

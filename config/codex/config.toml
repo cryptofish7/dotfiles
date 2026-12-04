@@ -1,5 +1,5 @@
-model = "gpt-5.6-sol"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
 notify = [
     "/Users/cryptofish/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
     "turn-ended",
@@ -13,10 +13,12 @@ status_line = [
     "context-used",
     "current-dir",
 ]
+screen_reader_detection_done = true
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 gpt-6-astra = 3
+"gpt-6.1-sol" = 4
 
 [projects."/Users/cryptofish/dotfiles"]
 trust_level = "trusted"
@@ -27,26 +29,27 @@ trust_level = "trusted"
 [notice.model_migrations]
 "gpt-5.3-codex" = "gpt-5.4"
 "gpt-5.4" = "gpt-5.5"
+"gpt-5.6-sol" = "gpt-6.2-sol"
 
 [marketplaces.openai-bundled]
-last_updated = "2026-08-20T01:19:47Z"
+last_updated = "2026-12-02T18:17:02Z"
 source_type = "local"
 source = "/Users/cryptofish/.codex/.tmp/bundled-marketplaces/openai-bundled"
 
 [marketplaces.openai-primary-runtime]
-last_updated = "2026-08-20T00:21:41Z"
+last_updated = "2026-12-02T18:18:25Z"
 source_type = "local"
 source = "/Users/cryptofish/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
 [marketplaces.anthropic-agent-skills]
-last_updated = "2026-09-03T17:42:22Z"
-last_revision = "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f"
+last_updated = "2026-12-02T18:17:03Z"
+last_revision = "6e83444ffacecd38b93d1be8381967de84a427f6"
 source_type = "git"
 source = "https://github.com/anthropics/skills.git"
 
 [marketplaces.claude-plugins-official]
-last_updated = "2026-09-02T20:30:31Z"
-last_revision = "0120fb83da5d7cdaa52dd11979690f2dc5f76052"
+last_updated = "2026-12-02T18:17:16Z"
+last_revision = "9555ab2ea7f859f614e6302923fc9a4b559c3f99"
 source_type = "git"
 source = "https://github.com/anthropics/claude-plugins-official.git"
 
