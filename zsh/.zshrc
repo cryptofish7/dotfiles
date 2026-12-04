@@ -52,3 +52,4 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+alias neo='ssh josephliu@mac'
