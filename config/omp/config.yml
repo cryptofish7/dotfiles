@@ -43,6 +43,8 @@ cycleOrder:
   - slow
   - commit
 display:
-  hideToolActivity: true
+  toolActivity: hidden
 update:
   auto: true
+task:
+  disabledAgents: []
